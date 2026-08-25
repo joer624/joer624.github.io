@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#bfe3dc">
+  <meta name="description" content="一份来自霞光里的日语动画生日祝福">
+  <meta property="og:title" content="无一郎的生日祝福">
+  <meta property="og:description" content="生日快乐 · 天天开心 · 科研顺利">
+  <meta property="og:image" content="assets/og.jpg">
+  <title>无一郎的生日祝福</title>
+  <style>
+    :root{--ink:#173f43;--teal:#27857f;--mint:#83c8bd;--gold:#d6a954}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;min-height:100%;background:#bfe3dc;color:var(--ink)}
+    body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+    button{font:inherit}
+    .page{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;justify-content:center;background:radial-gradient(circle at 78% 10%,#fff3ce 0,transparent 28%),linear-gradient(155deg,#e9faf6 0%,#b9ded8 52%,#73aaa8 100%)}
+    .page:before{content:"";position:absolute;inset:0;opacity:.17;background-image:linear-gradient(45deg,#fff 25%,transparent 25%),linear-gradient(-45deg,#fff 25%,transparent 25%);background-size:36px 36px;background-position:0 0,18px 18px}
+    .mist{position:absolute;width:120vw;height:18vh;border-radius:50%;background:rgba(255,255,255,.28);filter:blur(28px);animation:drift 12s ease-in-out infinite alternate}
+    .mist.one{top:13%;left:-70%}.mist.two{bottom:8%;right:-65%;animation-delay:-5s}
+    .card{position:relative;z-index:2;width:min(100%,520px);min-height:100vh;min-height:100svh;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,rgba(255,253,247,.72),rgba(235,250,246,.84));box-shadow:0 0 70px rgba(24,77,78,.18)}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:#648684;font-size:10px;letter-spacing:.24em;white-space:nowrap}
+    .eyebrow i{display:block;width:26px;height:1px;background:rgba(44,126,122,.35)}
+    .character-wrap{position:relative;width:min(88vw,430px);height:min(43vh,430px);min-height:300px;margin-top:4px}
+    .halo{position:absolute;width:88%;aspect-ratio:1;left:6%;top:5%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.68) 0 1px,transparent 1px 18px),radial-gradient(circle,rgba(255,242,196,.86),rgba(122,199,188,.12) 62%,transparent 72%);animation:halo 10s linear infinite}
+    .character{position:absolute;inset:0;border:0;width:100%;height:100%;padding:0;background-color:transparent;background-image:url("assets/muichiro-sprite.webp");background-repeat:no-repeat;background-size:200% 200%;background-position:0 0;filter:drop-shadow(0 20px 20px rgba(23,70,72,.22));animation:wave 3.2s steps(1,end) .8s infinite,float 4.5s ease-in-out infinite;cursor:pointer}
+    .nameplate{position:absolute;right:2%;bottom:6%;padding:8px 11px;text-align:right;background:rgba(255,255,255,.78);border-right:3px solid var(--gold);box-shadow:0 8px 24px rgba(24,77,78,.08)}
+    .nameplate small{display:block;color:#668681;font-size:8px;letter-spacing:.16em}.nameplate strong{font-size:15px;letter-spacing:.08em}
+    .copy{text-align:center;margin-top:-2px}
+    .copy .kicker{display:block;color:#b68642;font:700 9px/1.4 Georgia,serif;letter-spacing:.25em}
+    h1{margin:7px 0 12px;font-size:clamp(29px,8vw,42px);line-height:1.08;letter-spacing:-.035em}
+    .speech{position:relative;width:100%;padding:17px 17px 15px;background:rgba(255,255,255,.88);border:1px solid rgba(45,132,127,.16);border-radius:20px;box-shadow:0 13px 30px rgba(35,91,91,.09);transition:.25s}
+    .speech.playing{box-shadow:0 15px 42px rgba(50,142,135,.22);transform:translateY(-2px)}
+    .jp{margin:0;color:#1f7975;font-weight:800;font-size:clamp(17px,4.7vw,22px);line-height:1.58}
+    .jp.sub{margin-top:2px;color:#315b5c;font-size:clamp(13px,3.6vw,17px)}
+    .zh{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(70,140,136,.16);color:#667f7d;font-size:12px;line-height:1.7}
+    .bars{height:15px;margin:8px auto -2px;display:flex;align-items:center;justify-content:center;gap:3px;opacity:0;transition:.2s}
+    .playing .bars{opacity:1}.bars i{display:block;width:3px;height:5px;border-radius:3px;background:#4b9d96;animation:sound .65s ease-in-out infinite alternate}.bars i:nth-child(2),.bars i:nth-child(4){animation-delay:-.3s}.bars i:nth-child(3){animation-delay:-.48s}
+    .play{margin-top:14px;border:0;border-radius:999px;padding:12px 22px;color:#fff;background:linear-gradient(135deg,#247d79,#4ba197);box-shadow:0 10px 24px rgba(36,126,120,.24);font-weight:800;letter-spacing:.05em;cursor:pointer}
+    .play:active{transform:scale(.97)}.hint{margin:8px 0 0;color:#708b88;font-size:10px}
+    .footer{margin-top:auto;padding-top:14px;color:#708985;font-size:8px;letter-spacing:.14em}.footer b{color:#c89e53;margin:0 8px}
+    .confetti{position:absolute;z-index:5;top:-30px;width:6px;height:12px;border-radius:2px;opacity:0;pointer-events:none;animation:fall linear forwards}
+    @keyframes wave{0%,18%{background-position:0 0}22%,40%{background-position:100% 0}44%,62%{background-position:0 100%}66%,84%{background-position:100% 100%}88%,100%{background-position:0 0}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+    @keyframes halo{to{transform:rotate(360deg)}}
+    @keyframes drift{to{transform:translateX(62vw) scale(1.12)}}
+    @keyframes sound{to{height:15px}}
+    @keyframes fall{0%{opacity:0;transform:translateY(-5vh) rotate(0)}8%{opacity:.95}100%{opacity:.15;transform:translateY(112vh) translateX(35px) rotate(620deg)}}
+    @media (min-width:700px){.card{margin:20px 0;min-height:calc(100vh - 40px);border-radius:34px;padding-left:34px;padding-right:34px}.character-wrap{height:420px}}
+    @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="mist one"></div><div class="mist two"></div>
+    <section class="card">
+      <div class="eyebrow"><i></i><span>一份来自霞光里的生日祝福</span><i></i></div>
+      <div class="character-wrap">
+        <div class="halo"></div>
+        <button class="character" id="character" aria-label="点击播放日语生日祝福"></button>
+        <div class="nameplate"><small>霞柱</small><strong>时透无一郎</strong><small>TOKITO MUICHIRO</small></div>
+      </div>
+      <div class="copy">
+        <span class="kicker">HAPPY BIRTHDAY</span>
+        <h1>今天，要比昨天更快乐</h1>
+      </div>
+      <div class="speech" id="speech">
+        <p class="jp">お誕生日、おめでとう！</p>
+        <p class="jp sub">毎日、楽しく笑顔で過ごせますように！</p>
+        <p class="jp sub">研究も順調に進んで、たくさん食べても太らず、無事に卒業できますように！</p>
+        <p class="zh">祝你生日快乐！希望你天天开心、科研顺利、干吃不胖、顺利毕业。</p>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button class="play" id="play">▶ 播放日语生日祝福</button>
+      <p class="hint">手机端请轻点按钮开启声音</p>
+      <footer class="footer">TODAY · FOR YOU <b>✦</b> 愿望加载中，幸福持续更新</footer>
+    </section>
+  </main>
+  <audio id="audio" preload="auto" src="assets/birthday-blessing.mp3"></audio>
+  <script>
+    (function(){
+      var audio=document.getElementById('audio');
+      var speech=document.getElementById('speech');
+      var play=document.getElementById('play');
+      var character=document.getElementById('character');
+      function shower(){
+        var colors=['#f4cf83','#92d5ca','#f6a8bd','#b9a8e3'];
+        for(var i=0;i<26;i++){
+          var p=document.createElement('i');p.className='confetti';
+          p.style.left=(3+(i*41)%94)+'%';p.style.backgroundColor=colors[i%4];
+          p.style.animationDelay=((i%8)*.12)+'s';p.style.animationDuration=(3.8+(i%5)*.5)+'s';
+          document.querySelector('.page').appendChild(p);
+          (function(el){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},7000)})(p);
+        }
+      }
+      function start(){audio.pause();audio.currentTime=0;var promise=audio.play();if(promise&&promise.catch)promise.catch(function(){});shower()}
+      audio.addEventListener('play',function(){speech.className='speech playing';play.innerHTML='↻ 再播放一次'});
+      audio.addEventListener('ended',function(){speech.className='speech';play.innerHTML='↻ 再播放一次'});
+      audio.addEventListener('pause',function(){if(audio.currentTime===0)speech.className='speech'});
+      play.addEventListener('click',start);character.addEventListener('click',start);
+    })();
+  </script>
+</body>
+</html>
